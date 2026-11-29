@@ -1,4 +1,4 @@
-name: "deploy workflow"
+name: "deploy workflo"
 on:
   push:
   pull_request:
@@ -71,20 +71,17 @@ jobs:
           retention-days: 7
 
     build-job:
-      needs: [lint-job, test-job,build-job]
+      needs: [lint-job, test-job, build-job]
       runs-on: ubuntu-latest
       steps:
-      - name: checkout
-        uses: actions/checkout@v4
-      
-      - name: "Install vercel cli"
-        run: npm i --global vercel
-      
-      - name: deployment on vercel
-        run: vercel --prod --yes --token="${{secrets.VERCEL_TOKEN_PORTFOLIO}}"
-      
+        - name: checkout
+          uses: actions/checkout@v4
 
-          
+        - name: "Install vercel cli"
+          run: npm i --global vercel
+
+        - name: deployment on vercel
+          run: vercel --prod --yes --token="${{secrets.VERCEL_TOKEN_PORTFOLIO}}"
 
       # - name: "Install vercel cli"
       #   run: npm i --global vercel

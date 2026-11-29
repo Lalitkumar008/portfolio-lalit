@@ -27,7 +27,3 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     </html>
   );
 }
-
-
-// PORTFOLIO_APP
-// vcp_0cySKKeHww07KtIHJN1c53ASs66Fev2g488UzIly6OQFx1MmlV1sUd6f
