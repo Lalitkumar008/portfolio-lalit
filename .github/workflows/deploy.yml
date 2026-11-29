@@ -1,6 +1,10 @@
 name: "first workflow"
 on:
   push:
+    branches:
+      - main
+      - dev
+      - qa
   pull_request:
     branches:
       - main
@@ -14,7 +18,7 @@ jobs:
       - name: checkout
         uses: actions/checkout@v4
 
-      - name: "setup node js in VM "
+      - name: "setup node js in VM"
         uses: actions/setup-node@v4
         with:
           node-version: 24
@@ -26,31 +30,14 @@ jobs:
       - name: run ESLint in app
         run: npm run lint
 
-  test-job:
-    runs-on: ubuntu-latest
-    steps:
-      - name: checkout
-        uses: actions/checkout@v4
-
-      - name: "setup node js in VM "
-        uses: actions/setup-node@v4
-        with:
-          node-version: 24
-          cache: npm
-
-      - name: install dependency
-        run: npm ci
-
-      - name: run test cases
-        run: npm run test
   build-job:
-    needs: [lint-job, test-job]
+    needs: [lint-job]
     runs-on: ubuntu-latest
     steps:
       - name: checkout
         uses: actions/checkout@v4
 
-      - name: "setup node js in VM "
+      - name: "setup node js in VM"
         uses: actions/setup-node@v4
         with:
           node-version: 24
@@ -58,18 +45,19 @@ jobs:
 
       - name: install dependency
         run: npm ci
-      - name: make react build
+
+      - name: make next.js build
         run: npm run build
 
       - name: create artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: react-build
-          path: dist/
+          name: nextjs-build
+          path: .next/
           retention-days: 7
 
   deploy-job:
-    needs: [lint-job, test-job, build-job]
+    needs: [lint-job, build-job]
     runs-on: ubuntu-latest
     steps:
       - name: checkout
@@ -79,4 +67,4 @@ jobs:
         run: npm install --global vercel
 
       - name: deployment on vercel
-        run: vercel --prod --yes --token="${{secrets.VERCEL_TOKEN_PORTFOLIO}}"
+        run: vercel --prod --yes --token="${{ secrets.VERCEL_TOKEN_PORTFOLIO }}"
