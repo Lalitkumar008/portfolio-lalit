@@ -1,4 +1,4 @@
-name: "deploy workflo"
+name: "deploy workflow"
 on:
   push:
   pull_request:
@@ -70,7 +70,7 @@ jobs:
           path: dist/
           retention-days: 7
 
-    build-job:
+    deploy-job:
       needs: [lint-job, test-job, build-job]
       runs-on: ubuntu-latest
       steps:
