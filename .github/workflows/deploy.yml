@@ -1,8 +1,12 @@
-name: "deploy workflow"
+name: "first workflow"
 on:
   push:
   pull_request:
-  # we can define specific branch names also
+    branches:
+      - main
+      - dev
+      - qa
+
 jobs:
   lint-job:
     runs-on: ubuntu-latest
@@ -10,7 +14,7 @@ jobs:
       - name: checkout
         uses: actions/checkout@v4
 
-      - name: "setup node js in VM"
+      - name: "setup node js in VM "
         uses: actions/setup-node@v4
         with:
           node-version: 24
@@ -28,7 +32,7 @@ jobs:
       - name: checkout
         uses: actions/checkout@v4
 
-      - name: "setup node js in VM"
+      - name: "setup node js in VM "
         uses: actions/setup-node@v4
         with:
           node-version: 24
@@ -39,19 +43,14 @@ jobs:
 
       - name: run test cases
         run: npm run test
-
   build-job:
     needs: [lint-job, test-job]
     runs-on: ubuntu-latest
-    env:
-      VERCEL_TOKEN: "${{secrets.VERCEL_TOKEN}}"
-      VERCEL_ORG_ID: "${{secrets.VERCEL_ORG_ID}}"
-      VERCEL_PROJECT_ID: "${{secrets.VERCEL_PROJECT_ID}}"
     steps:
       - name: checkout
         uses: actions/checkout@v4
 
-      - name: "setup node js in VM"
+      - name: "setup node js in VM "
         uses: actions/setup-node@v4
         with:
           node-version: 24
@@ -59,11 +58,10 @@ jobs:
 
       - name: install dependency
         run: npm ci
-
       - name: make react build
         run: npm run build
 
-      - name: make artifacts
+      - name: create artifacts
         uses: actions/upload-artifact@v4
         with:
           name: react-build
@@ -76,7 +74,9 @@ jobs:
     steps:
       - name: checkout
         uses: actions/checkout@v4
+
       - name: "Install vercel cli"
-        run: npm i --global vercel
+        run: npm install --global vercel
+
       - name: deployment on vercel
         run: vercel --prod --yes --token="${{secrets.VERCEL_TOKEN_PORTFOLIO}}"
