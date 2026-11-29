@@ -82,22 +82,3 @@ jobs:
 
         - name: deployment on vercel
           run: vercel --prod --yes --token="${{secrets.VERCEL_TOKEN_PORTFOLIO}}"
-
-      # - name: "Install vercel cli"
-      #   run: npm i --global vercel
-
-      # - name: deployment on vercel
-      #   run: vercel deploy dist --prod --yes --token="${{secrets.VERCEL_TOKEN}}"
-
-  # deploy-job:
-  #   needs: [lint-job, test-job, build-job]
-  #   runs-on: ubuntu-latest
-  #   steps:
-  #     - name: checkout
-  #       uses: actions/checkout@v4
-
-  #     - name: "Install vercel cli"
-  #       run: npm i --global vercel
-
-  #     - name: deployment on vercel
-  #       run: vercel --prod --yes --token="${{secrets.VERCEL_TOKEN}}"
